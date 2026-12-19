@@ -6,11 +6,15 @@ Production:   gunicorn app:app
 import hashlib
 import json
 import os
-import sqlite3
 import time
 from collections import defaultdict, deque
 
-from flask import Flask, g, jsonify, render_template, request
+try:  # some serverless hosts ship Python without sqlite; fall back to memory
+    import sqlite3
+except ImportError:  # pragma: no cover
+    sqlite3 = None
+
+from flask import Flask, g, jsonify, request, send_from_directory
 
 try:
     from dotenv import load_dotenv
@@ -21,11 +25,15 @@ except ImportError:
 import ai_client
 from agents import TOOLS, Agent, Coordinator
 
-DB_PATH = os.getenv("DATABASE_PATH", os.path.join(os.path.dirname(__file__), "teachmate.db"))
+_default_db = "/tmp/teachmate.db" if os.getenv("VERCEL") else os.path.join(os.path.dirname(__file__), "teachmate.db")
+DB_PATH = os.getenv("DATABASE_PATH", _default_db)
 RATE_LIMIT = int(os.getenv("RATE_LIMIT_PER_MINUTE", "12"))
 CACHE_SECONDS = 600
 
-app = Flask(__name__)
+# Every file sits in the project root, so the app works even if folders were not uploaded.
+ROOT = os.path.dirname(os.path.abspath(__file__))
+ASSETS = {"styles.css", "render.js", "app.js"}
+app = Flask(__name__, static_folder=None)
 app.config["JSON_AS_ASCII"] = False
 app.json.ensure_ascii = False
 
@@ -83,7 +91,21 @@ def error(msg, code=400):
 # ---------- pages ----------
 @app.get("/")
 def index():
-    return render_template("index.html", ai_live=ai_client.is_configured())
+    return send_from_directory(ROOT, "index.html")
+
+
+@app.get("/assets/<name>")
+def asset(name):
+    if name not in ASSETS:
+        return error("Not found", 404)
+    return send_from_directory(ROOT, name)
+
+
+@app.get("/data/<name>.json")
+def data_file(name):
+    if name not in ("prompts", "demo"):
+        return error("Not found", 404)
+    return send_from_directory(ROOT, f"{name}.json")
 
 
 @app.get("/health")
@@ -130,8 +152,24 @@ def ask():
 
 
 # ---------- library ----------
+_memory = []  # used only when sqlite is unavailable or the disk is read-only
+
+
+def _use_memory():
+    if sqlite3 is None:
+        return True
+    try:
+        db()
+        return False
+    except Exception:
+        app.logger.warning("SQLite unavailable, using in-memory library")
+        return True
+
+
 @app.get("/api/library")
 def library_list():
+    if _use_memory():
+        return jsonify(sorted(_memory, key=lambda r: -r["created_at"])[:200])
     rows = db().execute("SELECT * FROM materials ORDER BY created_at DESC LIMIT 200").fetchall()
     return jsonify([
         {"id": r["id"], "tool": r["tool"], "title": r["title"], "class_level": r["class_level"],
@@ -147,6 +185,12 @@ def library_save():
     if tool not in TOOLS or not isinstance(result, dict):
         return error("Nothing to save")
     title = str(body.get("title") or result.get("title") or fields.get("topic") or tool)[:200]
+    if _use_memory():
+        item_id = (max((r["id"] for r in _memory), default=0) + 1)
+        _memory.append({"id": item_id, "tool": tool, "title": title, "class_level": fields.get("class_level"),
+                        "subject": fields.get("subject"), "topic": fields.get("topic"), "language": fields.get("language"),
+                        "fields": fields, "result": result, "created_at": time.time()})
+        return jsonify({"id": item_id}), 201
     cur = db().execute(
         "INSERT INTO materials (tool,title,class_level,subject,topic,language,input_json,output_json,created_at)"
         " VALUES (?,?,?,?,?,?,?,?,?)",
@@ -159,6 +203,9 @@ def library_save():
 
 @app.delete("/api/library/<int:item_id>")
 def library_delete(item_id):
+    if _use_memory():
+        _memory[:] = [r for r in _memory if r["id"] != item_id]
+        return jsonify({"deleted": item_id})
     db().execute("DELETE FROM materials WHERE id=?", (item_id,))
     db().commit()
     return jsonify({"deleted": item_id})

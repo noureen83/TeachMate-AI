@@ -1,0 +1,106 @@
+{
+  "lesson_plan": {
+    "title": "Photosynthesis: How Plants Make Their Food",
+    "overview": "Students discover how green plants use sunlight, water and carbon dioxide to make glucose and release oxygen, using a leaf they can see and touch.",
+    "objectives": [
+      "Define photosynthesis in their own words.",
+      "Identify the raw materials and products of photosynthesis.",
+      "Explain the role of chlorophyll and sunlight.",
+      "Apply the idea to explain why plants kept in the dark turn yellow."
+    ],
+    "materials": ["Fresh green leaves (money plant or neem)", "Whiteboard and markers", "Chart of a leaf cross-section", "Two small potted plants (one kept in a dark cupboard for 3 days)"],
+    "introduction": {"minutes": 5, "hook": "Hold up a mango and ask: this mango tree never went to a shop or a kitchen, so where did it get the food to make this sweet fruit?"},
+    "explanation": [
+      "Plants are producers: they make their own food in the leaves.",
+      "Raw materials: water from the roots and carbon dioxide from the air through tiny pores called stomata.",
+      "Chlorophyll, the green pigment, traps sunlight energy.",
+      "Word equation: carbon dioxide + water → (sunlight, chlorophyll) → glucose + oxygen.",
+      "Glucose is used for energy and growth or stored as starch; oxygen is released into the air we breathe."
+    ],
+    "activities": [
+      {"name": "Leaf detectives", "minutes": 12, "steps": ["Give each group a leaf.", "Ask them to find veins, the green colour and the underside where stomata are.", "Each group shares one observation."]},
+      {"name": "Light vs dark plant", "minutes": 13, "steps": ["Show the plant kept in the dark next to the healthy one.", "Groups predict why it looks pale.", "Link the answer to sunlight and chlorophyll."]},
+      {"name": "Equation relay", "minutes": 10, "steps": ["Write the word-equation parts on cards.", "Teams race to arrange them in the right order on the board."]}
+    ],
+    "questions": ["What are the two raw materials of photosynthesis?", "Why are most leaves green?", "Where does the oxygen we breathe come from?", "What would happen to a plant kept in a dark room for two weeks?"],
+    "revision": "Quick recap with the class: raw materials, energy source, products, and where it happens. Students complete the equation on mini whiteboards.",
+    "homework": "Draw and label a leaf showing where water, carbon dioxide and sunlight enter, and where oxygen leaves.",
+    "differentiation": {"support": "Give a labelled diagram and a fill-in-the-gap version of the equation.", "challenge": "Ask: why do aquatic plants release bubbles in sunlight? Design a simple test."},
+    "assessment": "Exit ticket: write the word equation and one reason why sunlight is needed."
+  },
+  "quiz": {
+    "title": "Photosynthesis Quick Quiz",
+    "questions": [
+      {"type": "mcq", "question": "Which gas do plants take in for photosynthesis?", "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], "answer": "Carbon dioxide", "explanation": "Plants absorb carbon dioxide from the air through stomata.", "difficulty": "Easy"},
+      {"type": "mcq", "question": "What gives leaves their green colour?", "options": ["Starch", "Glucose", "Chlorophyll", "Stomata"], "answer": "Chlorophyll", "explanation": "Chlorophyll is the green pigment that traps sunlight.", "difficulty": "Easy"},
+      {"type": "true_false", "question": "Photosynthesis can happen in complete darkness.", "options": ["True", "False"], "answer": "False", "explanation": "Sunlight energy is needed to make glucose.", "difficulty": "Easy"},
+      {"type": "mcq", "question": "Which is a product of photosynthesis?", "options": ["Water", "Carbon dioxide", "Glucose", "Soil minerals"], "answer": "Glucose", "explanation": "Glucose (and oxygen) are made during photosynthesis.", "difficulty": "Medium"},
+      {"type": "mcq", "question": "A plant kept in a dark cupboard for a week turns pale. Why?", "options": ["It got too much water", "It could not make chlorophyll and food without light", "The cupboard was too cold", "It absorbed too much oxygen"], "answer": "It could not make chlorophyll and food without light", "explanation": "Without light the plant cannot photosynthesise or keep making chlorophyll.", "difficulty": "Hard"}
+    ]
+  },
+  "worksheet": {
+    "title": "Photosynthesis Worksheet",
+    "instructions": "Read each question carefully. Write neatly in the space provided.",
+    "sections": [
+      {"type": "fill_blank", "heading": "Fill in the blanks", "items": [
+        {"prompt": "Plants make their food in their _____.", "answer": "leaves"},
+        {"prompt": "The green pigment in leaves is called _____.", "answer": "chlorophyll"},
+        {"prompt": "Tiny pores on the leaf surface are called _____.", "answer": "stomata"},
+        {"prompt": "Photosynthesis releases the gas _____.", "answer": "oxygen"}
+      ]},
+      {"type": "true_false", "heading": "Write True or False", "items": [
+        {"prompt": "Roots absorb water for photosynthesis.", "answer": "True"},
+        {"prompt": "Animals can make food by photosynthesis.", "answer": "False"},
+        {"prompt": "Extra glucose is stored as starch.", "answer": "True"},
+        {"prompt": "Sunlight is not needed for photosynthesis.", "answer": "False"}
+      ]},
+      {"type": "short", "heading": "Answer in one or two sentences", "items": [
+        {"prompt": "Write the word equation for photosynthesis.", "answer": "Carbon dioxide + water → glucose + oxygen (in sunlight, with chlorophyll)."},
+        {"prompt": "Why are plants called producers?", "answer": "Because they make their own food using sunlight."},
+        {"prompt": "Why should we plant more trees in our cities?", "answer": "Trees release oxygen and take in carbon dioxide, making the air cleaner."},
+        {"prompt": "Name two things a plant does with glucose.", "answer": "Uses it for energy and growth, and stores it as starch."}
+      ]}
+    ]
+  },
+  "explain": {
+    "title": "Photosynthesis, made simple",
+    "simple_explanation": "Photosynthesis is how green plants cook their own food. They use sunlight as the stove, water and air as ingredients, and their leaves as the kitchen. The food they make is a sugar called glucose, and they give out oxygen, which we breathe.",
+    "steps": [
+      "Roots drink water from the soil and send it up to the leaves.",
+      "Leaves take in carbon dioxide from the air through tiny holes called stomata.",
+      "Chlorophyll, the green colour in leaves, catches sunlight.",
+      "Using that energy, the leaf joins water and carbon dioxide to make glucose.",
+      "Oxygen is left over and goes out into the air."
+    ],
+    "analogy": "A leaf is like a solar-powered roti factory: sunlight is the electricity, water and carbon dioxide are the flour and water, and glucose is the roti that feeds the whole plant.",
+    "examples": ["A money plant near a window grows towards the light.", "Grass under a parked car for weeks turns yellow.", "Neem trees along the road give cooler, fresher air."],
+    "key_points": ["Happens in green leaves", "Needs sunlight, water, carbon dioxide and chlorophyll", "Makes glucose and oxygen", "All food chains start with photosynthesis"],
+    "misconceptions": [
+      {"wrong": "Plants get their food from the soil.", "right": "Soil gives water and minerals; plants make food themselves in their leaves."},
+      {"wrong": "Plants only breathe at night.", "right": "Plants respire all the time; in daylight photosynthesis is just faster."}
+    ],
+    "check_questions": [
+      {"q": "What is the 'stove' in photosynthesis?", "a": "Sunlight"},
+      {"q": "Which gas do plants give out?", "a": "Oxygen"},
+      {"q": "Where in the plant does photosynthesis mostly happen?", "a": "In the leaves"}
+    ],
+    "summary": "Green plants use sunlight to turn water and carbon dioxide into glucose and oxygen. That is photosynthesis, and it feeds almost every living thing on Earth."
+  },
+  "evaluate": {
+    "marks": 3,
+    "total": 5,
+    "verdict": "Partly correct",
+    "strengths": ["Correctly says plants make food using sunlight.", "Mentions that oxygen is released."],
+    "mistakes": ["Says plants take oxygen in, when they take in carbon dioxide.", "Does not mention water or chlorophyll."],
+    "suggestions": ["Learn the word equation by heart.", "Always name both raw materials: carbon dioxide and water."],
+    "model_answer": "Photosynthesis is the process by which green plants make glucose from carbon dioxide and water using sunlight energy trapped by chlorophyll, releasing oxygen.",
+    "feedback_to_student": "Good start, you clearly understand that plants make food with sunlight! Swap 'oxygen in' for 'carbon dioxide in', add water and chlorophyll, and this answer would get full marks."
+  },
+  "coordinator": {
+    "tasks": [
+      {"tool": "lesson_plan", "class_level": "Class 7", "subject": "Science", "topic": "Photosynthesis", "language": "English", "difficulty": "Medium"},
+      {"tool": "quiz", "class_level": "Class 7", "subject": "Science", "topic": "Photosynthesis", "language": "English", "difficulty": "Medium"}
+    ],
+    "follow_up_question": null
+  }
+}

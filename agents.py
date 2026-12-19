@@ -1,6 +1,6 @@
 """TeachMate AI agents: five specialists plus the Coordinator.
 
-Specialist agents. Each one owns a system prompt (data/prompts.json),
+Specialist agents. Each one owns a system prompt (prompts.json),
 fills it from the teacher's inputs, calls the model and validates the JSON."""
 import json
 import os
@@ -14,13 +14,13 @@ TOOLS = ["lesson_plan", "quiz", "worksheet", "explain", "evaluate"]
 
 @lru_cache(maxsize=1)
 def load_prompts():
-    with open(os.path.join(ROOT, "data", "prompts.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "prompts.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
 @lru_cache(maxsize=1)
 def load_demo():
-    with open(os.path.join(ROOT, "data", "demo.json"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "demo.json"), encoding="utf-8") as f:
         return json.load(f)
 
 

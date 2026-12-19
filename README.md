@@ -46,6 +46,9 @@ Run the tests: `pytest -q`
 
 ## Deploy (free tier, about 5 minutes)
 
+**Vercel (free, no card):** on vercel.com choose Add New, Project, import this GitHub repo, add the environment variables below, and click Deploy. Vercel detects the Flask `app` in `app.py` and serves `public/` from its CDN. Saved library items live in `/tmp` there and reset when the function restarts.
+
+
 **Render:** push this repo to GitHub, then on render.com choose New, Blueprint, pick the repo (it reads `render.yaml`), and add `AI_API_KEY` under Environment. Render gives you a public `https://...onrender.com` URL.
 
 **PythonAnywhere / Railway / any host with Python:** start command `gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120`.
@@ -68,16 +71,16 @@ flowchart LR
   F -->|validated JSON| U
 ```
 
-Each agent has its own system prompt in `static/data/prompts.json`, fills it from the teacher's inputs, asks the model for strict JSON, validates it, and retries once if the reply is not valid. The browser renders the JSON as formatted cards (every AI value is inserted as text, never HTML). Identical requests are cached for 10 minutes to save API cost. See `docs/architecture.md` for details.
+Each agent has its own system prompt in `data/prompts.json`, fills it from the teacher's inputs, asks the model for strict JSON, validates it, and retries once if the reply is not valid. The browser renders the JSON as formatted cards (every AI value is inserted as text, never HTML). Identical requests are cached for 10 minutes to save API cost. See `docs/architecture.md` for details.
 
 ## Project structure
 
 ```
 app.py               Flask routes, rate limit, cache, SQLite library
 ai_client.py         Swappable LLM client (Anthropic / OpenAI-compatible) + JSON extraction
-agents/              base.py (specialist agents), coordinator.py
-static/data/         prompts.json (all agent prompts), demo.json (sample outputs for Demo mode)
-static/css, js/      UI, renderers, app logic
+agents.py            five specialist agents + the Coordinator Agent
+data/                prompts.json (all agent prompts), demo.json (sample outputs for Demo mode)
+public/static/      UI, renderers, app logic
 templates/index.html Single-page interface
 tests/               pytest suite (runs offline in Demo mode)
 docs/                architecture and prompt notes

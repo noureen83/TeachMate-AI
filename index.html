@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeachMate AI</title>
+<meta name="claude:search" content="TeachMate AI is an AI teaching assistant website where teachers and students create lesson plans, quizzes, worksheets, simple topic explanations and answer feedback by entering a class, subject and topic. It has a bright sky-blue hero with a classroom illustration, a free-text Ask box handled by a coordinator agent, a two-panel studio with formatted results, a saved library and a student practice mode. Similar to an AI lesson planner or quiz maker for schools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="TeachMate AI home">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ff7a1a"/><path d="M9 13c4-2 8-2 11 1v15c-3-3-7-3-11-1z" fill="#fff"/><path d="M31 13c-4-2-8-2-11 1v15c3-3 7-3 11-1z" fill="#ffe2cc"/><circle cx="29" cy="9" r="3" fill="#fff"/></svg>
+    <span>TeachMate <b>AI</b></span>
+  </a>
+  <nav class="links scroll" aria-label="Sections">
+    <a href="#studio">Studio</a><a href="#library">Library</a><a href="#how">How it works</a><a href="#agents">AI agents</a><a href="#status">Status</a>
+  </nav>
+  <div class="mode" role="group" aria-label="Who is using TeachMate">
+    <button id="modeTeacher" class="on" type="button" aria-pressed="true">Teacher</button>
+    <button id="modeStudent" type="button" aria-pressed="false">Student</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="kicker"><span id="aiBadge" class="badge">Checking AI…</span> Your intelligent AI teaching assistant</p>
+      <h1 id="heroTitle">Prepare tomorrow’s class in two minutes</h1>
+      <p class="lede" id="heroLede">Lesson plans, quizzes, worksheets, simple explanations and answer checking for any class, subject and topic, in English or Urdu. You stay in control: review, edit and use.</p>
+      <form id="askForm" class="ask" autocomplete="off">
+        <label for="askInput" class="sr">Ask TeachMate</label>
+        <input id="askInput" maxlength="1500" placeholder="e.g. Lesson plan and 5 MCQs on photosynthesis for class 7">
+        <button class="btn primary" type="submit">Ask TeachMate</button>
+      </form>
+      <div class="chips" id="askChips"></div>
+    </div>
+    <figure class="hero-art" aria-label="Illustration of a teacher's desk with a laptop showing a generated lesson plan in front of a chalkboard">
+      <svg viewBox="0 0 520 420" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="gBoard" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f5f4a"/><stop offset="1" stop-color="#174a3a"/></linearGradient>
+          <linearGradient id="gScreen" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f4fc"/></linearGradient>
+          <linearGradient id="gDesk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9884a"/><stop offset="1" stop-color="#b8692f"/></linearGradient>
+        </defs>
+        <circle cx="455" cy="60" r="38" fill="#ffd35a"/><circle cx="455" cy="60" r="52" fill="#ffd35a" opacity=".25"/>
+        <rect x="40" y="30" width="360" height="200" rx="12" fill="#8a5a33"/>
+        <rect x="52" y="42" width="336" height="176" rx="6" fill="url(#gBoard)"/>
+        <text x="72" y="84" fill="#eaf6ef" font-family="Outfit,sans-serif" font-size="22" font-weight="600">Photosynthesis</text>
+        <text x="72" y="120" fill="#cfe9dc" font-family="Inter,sans-serif" font-size="16">CO₂ + H₂O  →  glucose + O₂</text>
+        <path d="M74 140h150" stroke="#cfe9dc" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle cx="320" cy="150" r="34" fill="none" stroke="#ffe27a" stroke-width="3"/>
+        <path d="M320 108v-12M320 204v-12M278 150h-12M374 150h-12" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M78 186c20-14 40-14 60 0" stroke="#cfe9dc" stroke-width="2" fill="none"/>
+        <rect x="200" y="226" width="40" height="6" rx="2" fill="#eee"/>
+        <rect x="0" y="300" width="520" height="120" fill="url(#gDesk)"/>
+        <rect x="0" y="300" width="520" height="10" fill="#e9a065"/>
+        <ellipse cx="270" cy="306" rx="150" ry="10" fill="#000" opacity=".15"/>
+        <path d="M150 300l24-120h196l24 120z" fill="#2a3a52"/>
+        <rect x="160" y="168" width="224" height="140" rx="10" fill="#1b2638" transform="skewX(0)"/>
+        <rect x="170" y="178" width="204" height="118" rx="5" fill="url(#gScreen)"/>
+        <rect x="182" y="190" width="92" height="10" rx="5" fill="#4fb3e8"/>
+        <rect x="182" y="208" width="170" height="6" rx="3" fill="#c9d8e6"/>
+        <rect x="182" y="220" width="150" height="6" rx="3" fill="#c9d8e6"/>
+        <rect x="182" y="238" width="78" height="44" rx="6" fill="#ffe2cc"/>
+        <rect x="268" y="238" width="94" height="44" rx="6" fill="#dff1fb"/>
+        <rect x="190" y="248" width="50" height="6" rx="3" fill="#ff7a1a"/>
+        <rect x="276" y="248" width="60" height="6" rx="3" fill="#4fb3e8"/>
+        <rect x="190" y="262" width="40" height="5" rx="2" fill="#f4b88f"/>
+        <rect x="276" y="262" width="70" height="5" rx="2" fill="#9fd3f1"/>
+        <path d="M130 300h280l-10 14H140z" fill="#c4ced9"/>
+        <rect x="30" y="250" width="96" height="16" rx="3" fill="#4fb3e8"/><rect x="38" y="266" width="88" height="16" rx="3" fill="#ff7a1a"/><rect x="26" y="282" width="104" height="18" rx="3" fill="#10223a"/>
+        <path d="M455 300c0-30-6-50-20-62M455 300c4-26 14-44 30-52" stroke="#2f8a4f" stroke-width="4" fill="none"/>
+        <ellipse cx="430" cy="236" rx="18" ry="9" fill="#3fae64" transform="rotate(-30 430 236)"/>
+        <ellipse cx="488" cy="246" rx="18" ry="9" fill="#56c07a" transform="rotate(25 488 246)"/>
+        <ellipse cx="452" cy="214" rx="16" ry="8" fill="#3fae64" transform="rotate(-70 452 214)"/>
+        <path d="M430 300h50l-6 40h-38z" fill="#ff7a1a"/><path d="M430 300h50l-2 10h-46z" fill="#e2620b"/>
+        <circle cx="96" cy="236" r="0" fill="none"/>
+        <g transform="translate(400 330)"><circle r="16" fill="#e63b2e"/><path d="M0-16c2-8 8-10 12-10" stroke="#5a3a1a" stroke-width="3" fill="none"/><ellipse cx="-5" cy="-6" rx="4" ry="6" fill="#fff" opacity=".35"/></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="studio" class="band studio">
+  <div class="wrap">
+    <div class="studio-head">
+      <h2 id="studioTitle">Teaching studio</h2>
+      <p id="studioSub">Choose a tool, fill in class, subject and topic, and get a ready-to-use result.</p>
+    </div>
+    <div class="tabs scroll" role="tablist" id="tabs"></div>
+
+    <div class="grid">
+      <form id="toolForm" class="panel form" autocomplete="off">
+        <div class="row2">
+          <label>Class<select id="f_class_level"></select></label>
+          <label>Subject<input id="f_subject" list="subjects" maxlength="80"></label>
+        </div>
+        <datalist id="subjects"></datalist>
+        <label data-show="lesson_plan quiz worksheet explain">Topic<input id="f_topic" maxlength="200" placeholder="e.g. Photosynthesis"></label>
+        <label data-show="evaluate">Question<textarea id="f_question" rows="2" maxlength="1000" placeholder="e.g. What is photosynthesis?"></textarea></label>
+        <label data-show="evaluate">Model answer or rubric <small>(optional)</small><textarea id="f_rubric" rows="2" maxlength="2000"></textarea></label>
+        <label data-show="evaluate">Student’s answer<textarea id="f_student_answer" rows="4" maxlength="4000" placeholder="Paste or type the answer here"></textarea></label>
+        <div class="row2">
+          <label data-show="evaluate">Total marks<input id="f_total_marks" type="number" min="1" max="100" value="5"></label>
+          <label data-show="lesson_plan">Duration<select id="f_duration"><option>30</option><option selected>40</option><option>45</option><option>60</option><option>80</option></select></label>
+          <label data-show="lesson_plan">Teaching style<select id="f_style"><option>Activity-based</option><option>Lecture with discussion</option><option>Inquiry-based</option><option>Flipped classroom</option><option>Storytelling</option></select></label>
+          <label data-show="quiz">Questions<select id="f_count"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
+          <label data-show="worksheet">Items per section<select id="f_per_section"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+          <label data-show="explain">Explain for<select id="f_explain_style"><option>Simple words with an analogy</option><option>Explain like I am 10</option><option>Exam-focused key points</option><option>Story with a real-life example</option></select></label>
+        </div>
+        <fieldset data-show="quiz"><legend>Question types</legend><div class="checks" id="typesBox"></div></fieldset>
+        <fieldset data-show="worksheet"><legend>Sections</legend><div class="checks" id="sectionsBox"></div></fieldset>
+        <details class="notes" data-show="lesson_plan quiz worksheet explain">
+          <summary>Add your own notes or textbook text <small>(optional, makes results match your syllabus)</small></summary>
+          <label class="sr" for="f_notes">Your notes or textbook text</label>
+          <textarea id="f_notes" rows="5" maxlength="8000" placeholder="Paste a paragraph from your textbook, your syllabus points, or key terms you want used"></textarea>
+          <label class="file">Or load a .txt file<input type="file" id="notesFile" accept=".txt,text/plain"></label>
+        </details>
+        <fieldset><legend>Language</legend><div class="seg" id="langSeg"></div></fieldset>
+        <fieldset><legend>Difficulty</legend><div class="seg" id="diffSeg"></div></fieldset>
+        <div class="actions">
+          <button class="btn primary big" type="submit" id="genBtn">Generate</button>
+          <button class="btn ghost" type="button" id="exampleBtn">Try an example</button>
+        </div>
+        <p class="hint" id="formMsg" role="status"></p>
+      </form>
+
+      <article class="panel out" aria-live="polite">
+        <div class="out-top">
+          <div class="trail" id="trail"></div>
+          <span class="badge small" id="modeBadge"></span>
+        </div>
+        <div class="toolbar" id="toolbar">
+          <button type="button" class="tb" id="btnRegen">Regenerate</button>
+          <button type="button" class="tb" id="btnEasier">Make it simpler</button>
+          <button type="button" class="tb" id="btnHarder">Make it harder</button>
+          <button type="button" class="tb" id="btnEdit" aria-pressed="false">Edit</button>
+          <button type="button" class="tb" id="btnCopy">Copy</button>
+          <button type="button" class="tb" id="btnWord">Download Word</button>
+          <button type="button" class="tb" id="btnPrint">Print / PDF</button>
+          <button type="button" class="tb" id="btnSpeak">Read aloud</button>
+          <button type="button" class="tb accent" id="btnSave">Save to library</button>
+        </div>
+        <div id="output" class="doc"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="library" class="band lib">
+  <div class="wrap">
+    <div class="lib-head">
+      <h2>Your library</h2>
+      <div class="lib-ctrl">
+        <label class="sr" for="libSearch">Search library</label>
+        <input id="libSearch" placeholder="Search saved materials">
+        <label class="sr" for="libFilter">Filter by tool</label>
+        <select id="libFilter"><option value="">All tools</option></select>
+      </div>
+    </div>
+    <p class="hint" id="libNote"></p>
+    <div id="libList" class="lib-list"></div>
+  </div>
+</section>
+
+<section id="how" class="band how">
+  <div class="wrap">
+    <h2>From topic to classroom in six steps</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section id="who" class="band who">
+  <div class="wrap">
+    <h2>Made for every kind of teacher, and their students</h2>
+    <div class="who-grid" id="whoGrid"></div>
+  </div>
+</section>
+
+<section id="agents" class="band agents">
+  <div class="wrap">
+    <h2>One coordinator, five specialist AI agents</h2>
+    <p class="sub">Type anything in Ask TeachMate. The Coordinator Agent works out what you need and hands each part to the right specialist.</p>
+    <div class="arch">
+      <div class="node you">Teacher or student request</div>
+      <div class="pipe"></div>
+      <div class="node coord">Coordinator Agent<small>understands the request, fills in defaults, routes the work</small></div>
+      <div class="fan" id="fan"></div>
+      <div class="pipe"></div>
+      <div class="node you">Teacher reviews, edits and uses the result</div>
+    </div>
+  </div>
+</section>
+
+<section id="status" class="band status">
+  <div class="wrap">
+    <h2>Where the project stands</h2>
+    <div class="status-grid">
+      <div class="bars" id="statusBars"></div>
+      <div class="roadmap">
+        <h3>Coming next</h3>
+        <ul id="roadmap"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="brand-f">TeachMate <b>AI</b></p>
+      <p>Making teaching smarter, easier and better. AI is a teaching partner, not a replacement for teachers: always review generated material before using it in class.</p>
+    </div>
+    <p class="small">Built with Python, Flask, HTML, CSS, JavaScript, an LLM API and SQLite. Hackathon project, 2026.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/render.js"></script>
+<script src="/assets/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
