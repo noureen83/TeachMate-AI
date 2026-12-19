@@ -84,12 +84,16 @@ class Coordinator(Agent):
 
     def handle(self, request):
         tasks, question, mode = self.plan(request)
-        trail = [self.name]
-        results = []
-        for task in tasks:
+        trail = [self.name] + [Agent(t["tool"]).name for t in tasks]
+
+        def work(task):
             agent = Agent(task["tool"])
             result, m = agent.run(task)
-            trail.append(agent.name)
-            results.append({"tool": task["tool"], "agent": agent.name, "fields": task, "result": result, "mode": m})
+            return {"tool": task["tool"], "agent": agent.name, "fields": task, "result": result, "mode": m}
+
+        # Specialists work at the same time, so a combined request takes about as long as one.
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            results = list(pool.map(work, tasks))
         return {"follow_up_question": question if not results else None,
                 "results": results, "agents": trail, "mode": mode}

@@ -36,7 +36,8 @@ def is_configured():
     return bool(os.getenv("AI_API_KEY"))
 
 
-GEMINI_FALLBACKS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
+GEMINI_FALLBACKS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"]
+_no_reasoning_param = set()  # models that reject reasoning_effort
 _working_model = {}
 
 
@@ -50,10 +51,16 @@ def _openai_call(base, key, model, system, prompt, max_tokens):
     payload = {"model": model, "max_tokens": max_tokens,
                "messages": [{"role": "system", "content": system},
                             {"role": "user", "content": prompt}]}
-    if "generativelanguage.googleapis.com" in base:
-        payload["reasoning_effort"] = "low"  # keep "thinking" short so the answer itself fits
+    gemini = "generativelanguage.googleapis.com" in base
+    if gemini and model not in _no_reasoning_param:
+        # Turn "thinking" off: much faster, and these structured tasks do not need it.
+        payload["reasoning_effort"] = os.getenv("AI_REASONING", "none")
     r = requests.post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"},
                       json=payload, timeout=TIMEOUT)
+    if r.status_code == 400 and "reasoning_effort" in payload and any(
+            w in r.text.lower() for w in ("reasoning", "thinking", "budget")):
+        _no_reasoning_param.add(model)  # this model insists on thinking: ask again without the option
+        return _openai_call(base, key, model, system, prompt, max_tokens)
     if r.status_code != 200:
         _fail(r)
     content = (r.json().get("choices") or [{}])[0].get("message", {}).get("content")
@@ -62,7 +69,7 @@ def _openai_call(base, key, model, system, prompt, max_tokens):
     return content
 
 
-def generate(system, prompt, max_tokens=8000):
+def generate(system, prompt, max_tokens=6000):
     """Send one request to the configured model and return its text."""
     key = os.getenv("AI_API_KEY", "").strip()
     if not key:

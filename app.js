@@ -80,6 +80,7 @@ async function callTool(tool, fields) {
   if (IS_ART) return sampleRun(tool, fields);
   const r = await fetch(`/api/generate/${tool}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields})});
   const j = await r.json().catch(() => ({}));
+  if (r.status === 504) throw new Error('The AI took too long this time. Please press Generate again, or choose fewer questions.');
   if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
   return j;
 }
@@ -88,6 +89,7 @@ async function askCoordinator(text, onStep) {
     onStep(['Coordinator Agent'], 0);
     const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({request: text})});
     const j = await r.json().catch(() => ({}));
+    if (r.status === 504) throw new Error('That request took too long. Try asking for one thing at a time.');
     if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
     return j;
   }

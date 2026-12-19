@@ -130,8 +130,10 @@ def health():
             info["ai_test"] = "rate limited, wait a minute"
             return info
         try:
+            t0 = time.time()
             reply = ai_client.generate("Reply with the single word OK.", "Say OK", max_tokens=20)
             info["ai_test"] = "ok: " + reply.strip()[:40]
+            info["seconds"] = round(time.time() - t0, 1)
             info["model"] = ai_client.active_model()
         except Exception as exc:  # show the provider's reason so setup problems are easy to fix
             info["ai_test"] = "error: " + str(exc)[:400]
