@@ -84,6 +84,19 @@ def cached(key, fn):
     return value
 
 
+def friendly(exc):
+    """Turn a provider error into a short message a teacher can act on."""
+    text = str(exc)
+    low = text.lower()
+    if "api key" in low or "api_key" in low or "401" in text or "permission" in low:
+        return "The AI key was not accepted. Check AI_API_KEY in your hosting settings, then redeploy."
+    if "quota" in low or "429" in text or "rate" in low:
+        return "The free AI limit was reached for now. Please wait a minute and try again."
+    if "model" in low:
+        return "The AI model name was refused. Set AI_MODEL to a current model (see /health?test=1)."
+    return "The AI could not answer right now (" + text[:160] + "). Please try again."
+
+
 def error(msg, code=400):
     return jsonify({"error": msg}), code
 
@@ -110,7 +123,19 @@ def data_file(name):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "ai": "live" if ai_client.is_configured() else "demo"}
+    info = {"status": "ok", "ai": "live" if ai_client.is_configured() else "demo",
+            "provider": ai_client.provider(), "model": ai_client.active_model()}
+    if request.args.get("test") and ai_client.is_configured():
+        if rate_limited():
+            info["ai_test"] = "rate limited, wait a minute"
+            return info
+        try:
+            reply = ai_client.generate("Reply with the single word OK.", "Say OK", max_tokens=20)
+            info["ai_test"] = "ok: " + reply.strip()[:40]
+            info["model"] = ai_client.active_model()
+        except Exception as exc:  # show the provider's reason so setup problems are easy to fix
+            info["ai_test"] = "error: " + str(exc)[:400]
+    return info
 
 
 # ---------- AI API ----------
@@ -130,9 +155,9 @@ def generate(tool):
     key = hashlib.sha256(json.dumps([tool, fields], sort_keys=True).encode()).hexdigest()
     try:
         result, mode = cached(key, lambda: agent.run(fields))
-    except Exception:  # never leak stack traces to teachers
-        app.logger.exception("generation failed")
-        return error("The AI is busy right now. Please try again in a moment.", 502)
+    except Exception as exc:  # never leak stack traces to teachers
+        app.logger.error("generation failed: %s", exc)
+        return error(friendly(exc), 502)
     return jsonify({"tool": tool, "result": result, "mode": mode,
                     "agents": ["Coordinator Agent", agent.name]})
 
@@ -146,9 +171,9 @@ def ask():
         return error("Type what you would like to prepare.")
     try:
         return jsonify(Coordinator().handle(text))
-    except Exception:
-        app.logger.exception("coordinator failed")
-        return error("The AI is busy right now. Please try again in a moment.", 502)
+    except Exception as exc:
+        app.logger.error("coordinator failed: %s", exc)
+        return error(friendly(exc), 502)
 
 
 # ---------- library ----------

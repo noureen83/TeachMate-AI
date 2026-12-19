@@ -127,18 +127,40 @@ async function saveFile(filename, text, mime) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 let speaking = false, tts = null;
+function setSpeakBtn(on) {
+  speaking = on;
+  const b = $('btnSpeak');
+  b.textContent = on ? '■ Stop reading' : 'Read aloud';
+  b.setAttribute('aria-pressed', on);
+}
+function stopSpeaking() {
+  if (!speaking) return;
+  try { tts ? tts.stop() : speechSynthesis.cancel(); } catch {}
+  setSpeakBtn(false);
+}
 async function speak(text) {
-  const btn = $('btnSpeak');
-  if (speaking) { tts ? tts.stop() : speechSynthesis.cancel(); speaking = false; btn.textContent = 'Read aloud'; return; }
-  text = text.slice(0, 1900);
-  speaking = true; btn.textContent = 'Stop reading';
-  const done = () => { speaking = false; btn.textContent = 'Read aloud'; };
+  if (speaking) { stopSpeaking(); return; }
+  text = text.replace(/\s+/g, ' ').trim();
+  if (!text) return;
+  setSpeakBtn(true);
   tts = IS_ART ? await useCap('tts') : null;
-  if (tts) { tts.speak(text).catch(() => {}).finally(done); return; }
-  if ('speechSynthesis' in window) {
-    const u = new SpeechSynthesisUtterance(text); u.lang = S.lang === 'Urdu' ? 'ur-PK' : 'en-US'; u.onend = done; u.onerror = done;
+  if (tts) {
+    try { for (let i = 0; i < text.length && speaking; i += 1900) await tts.speak(text.slice(i, i + 1900)); } catch {}
+    setSpeakBtn(false); return;
+  }
+  if (!('speechSynthesis' in window)) { setSpeakBtn(false); toast('Reading aloud is not supported in this browser.'); return; }
+  speechSynthesis.cancel();
+  // Browsers stop long utterances early, so read sentence by sentence.
+  const parts = text.match(/[^.!?۔]+[.!?۔]*/g) || [text];
+  const lang = S.lang === 'Urdu' ? 'ur-PK' : 'en-US';
+  const voice = speechSynthesis.getVoices().find(v => v.lang?.startsWith(lang.slice(0, 2)));
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p.trim());
+    u.lang = lang; if (voice) u.voice = voice;
+    if (i === parts.length - 1) { u.onend = () => setSpeakBtn(false); }
+    u.onerror = () => setSpeakBtn(false);
     speechSynthesis.speak(u);
-  } else { done(); toast('Reading aloud is not supported in this browser.'); }
+  });
 }
 
 /* ---------- library storage ---------- */
@@ -245,6 +267,7 @@ function renderTabs() {
 
 /* ---------- output ---------- */
 function renderOutput() {
+  stopSpeaking();
   const out = $('output'), c = S.current;
   out.contentEditable = 'false'; S.editing = false; $('btnEdit').setAttribute('aria-pressed', 'false'); $('btnEdit').textContent = 'Edit';
   if (!c) { out.innerHTML = '<div class="empty">Your generated material will appear here.</div>'; return; }

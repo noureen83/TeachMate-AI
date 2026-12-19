@@ -65,7 +65,9 @@ class Agent:
         system, prompt = self.build(fields)
         try:
             return self.validate(ai_client.extract_json(ai_client.generate(system, prompt))), "ai"
-        except (ai_client.AIError, ValueError):
+        except (ai_client.AIError, ValueError) as exc:
+            if str(exc).startswith("AI service error"):
+                raise  # a setup or quota problem: asking again will not help
             retry = prompt + "\n\nYour last reply was not valid. Return valid JSON only."
             return self.validate(ai_client.extract_json(ai_client.generate(system, retry))), "ai"
 
